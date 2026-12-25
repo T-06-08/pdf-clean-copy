@@ -1,6 +1,6 @@
 {
   "name": "pdf-clean-copy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Copy clean, correctly ordered text from PDFs. Everything stays in your browser.",

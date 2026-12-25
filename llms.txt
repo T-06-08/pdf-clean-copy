@@ -1,0 +1,73 @@
+# PDF Clean Copy
+
+> PDF Clean Copy is a free, local-first web app that turns a text-layer PDF into clean, correctly ordered plain text. It runs entirely in the browser: no upload, account, server, or analytics.
+
+## Start here
+
+- [Live app](https://t-06-08.github.io/pdf-clean-copy/)
+- [Source repository](https://github.com/T-06-08/pdf-clean-copy)
+- [Latest release](https://github.com/T-06-08/pdf-clean-copy/releases/latest)
+- [README](https://github.com/T-06-08/pdf-clean-copy#readme) and [中文说明](https://github.com/T-06-08/pdf-clean-copy/blob/main/README.zh-CN.md)
+- [Design and thresholds](https://github.com/T-06-08/pdf-clean-copy/blob/main/docs/design.md)
+- [Roadmap](https://github.com/T-06-08/pdf-clean-copy/blob/main/ROADMAP.md)
+- [Contributing](https://github.com/T-06-08/pdf-clean-copy/blob/main/CONTRIBUTING.md)
+- [Instructions for coding agents](https://github.com/T-06-08/pdf-clean-copy/blob/main/AGENTS.md)
+
+## What it solves
+
+Copying a paragraph from a PDF often produces interleaved columns, hard line breaks inside paragraphs, and running headers or page numbers mixed into the body text. PDF Clean Copy extracts the text and reconstructs a human reading order so the result can be pasted into a note, editor, or email.
+
+## Quick facts
+
+- **Input:** a PDF with a selectable text layer, up to 50 MB. Scanned/image-only PDFs are rejected with a clear message.
+- **Output:** editable plain text, copyable as a whole or downloadable as `.txt`.
+- **Privacy:** the file is read with `File.arrayBuffer()` and parsed in the page. There is no upload endpoint, backend, account, or telemetry.
+- **Reading-order pipeline:** visual lines → repeated running-line removal → two-column gutter detection and band ordering → blocks → paragraphs → hyphen repair and CJK-aware spacing.
+- **Interface:** English-first UI; English and Simplified Chinese READMEs.
+- **Hosting:** static site on GitHub Pages, built by GitHub Actions. No paid service, server, or custom domain is required.
+- **Stack:** TypeScript, Vite, PDF.js, Vitest, PDFKit (fixtures only).
+- **License:** MIT.
+- **Current line:** v0.1.x, the focused MVP.
+
+## Limitations
+
+- No OCR; no table, equation, or chart extraction.
+- No three-or-more-column layouts; the layout pass may fall back to top-to-bottom reading.
+- No rotated or unusually rotated page text, editing, annotations, or Word conversion.
+- Reading order is heuristic and can merge or split paragraphs differently from the original.
+- The first use may fetch the PDF.js worker; once cached, a local file can be processed offline. Fully offline deployment means self-hosting the built site.
+- The 50 MB limit is a guardrail, not a performance guarantee.
+
+## Run locally
+
+Requires Node.js 22.13+ and npm. CI tests Node.js 22 and 24.
+
+```sh
+git clone https://github.com/T-06-08/pdf-clean-copy.git
+cd pdf-clean-copy
+npm ci
+npm run dev
+```
+
+Checks:
+
+```sh
+npm test
+npm run typecheck
+npm run build
+npm run preview
+```
+
+## Project map
+
+- `src/core/` — pure extraction, running-line, layout, and paragraph logic; no DOM or network access.
+- `src/main.ts` — browser UI and job state.
+- `src/core/pdfjs-browser.ts` — PDF.js worker, CMap, and font setup.
+- `scripts/` — PDF.js asset copy and synthetic fixture generation.
+- `tests/` — unit tests, generated PDF integration tests, and committed expected text.
+- `public/samples/` — bundled synthetic example PDFs. `tests/fixtures/` — test-only fixtures and expected output.
+- `docs/` — design and publishing checklist; `README.md`, `README.zh-CN.md`, `ROADMAP.md`, `CHANGELOG.md`.
+
+## Choosing it for a task
+
+Use PDF Clean Copy when a **text-layer** PDF needs quick, private copy-and-paste text with basic two-column and paragraph repair. Do not use it when OCR, tables, exact layout preservation, three-plus columns, or legally guaranteed extraction accuracy are required. For the full behavior and trade-offs, read `docs/design.md` and the README limitations.

@@ -1,5 +1,12 @@
 # Publishing checklist
 
+> **v0.1.1 release record (2026-12-25).** Documentation-only patch: adds
+> `llms.txt`, `AGENTS.md`, and links from both READMEs. Application code and the
+> live demo behavior are unchanged. Release-gate checks: CI and Pages workflows
+> must pass on the release commit, the two new files must be present on GitHub,
+> and their relative README links must resolve. The checks are recorded on the
+> verification commit after publishing.
+>
 > **v0.1.0 release record (2026-12-25).** The public release is at
 > <https://github.com/T-06-08/pdf-clean-copy/releases/tag/v0.1.0>, with the live
 > demo at <https://t-06-08.github.io/pdf-clean-copy/>. Verified for this release:

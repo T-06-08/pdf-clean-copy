@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] — 2026-12-25
+
+### Added
+
+- `llms.txt`, a compact project brief for LLM and agent discovery.
+- `AGENTS.md`, repository conventions for AI coding agents.
+- Links to both files from the English and Simplified Chinese READMEs.
+
 ## [0.1.0] — 2026-12-25
 
 ### Added
@@ -24,4 +32,5 @@ All notable changes to this project are documented here. The format follows
   contributing guide, code of conduct, security policy, issue forms, and pull
   request template.
 
+[0.1.1]: https://github.com/T-06-08/pdf-clean-copy/releases/tag/v0.1.1
 [0.1.0]: https://github.com/T-06-08/pdf-clean-copy/releases/tag/v0.1.0

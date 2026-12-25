@@ -142,6 +142,10 @@ docs/
 
 示例 PDF 由 `npm run fixtures` 生成；`pdfkit` 只是开发依赖，不会进入浏览器。集成测试用 PDF.js 的 legacy Node 构建读取这些 PDF。
 
+## 给 AI 代理
+
+[`llms.txt`](llms.txt) 是面向 LLM 的精简项目说明，[`AGENTS.md`](AGENTS.md) 是给编码代理的仓库约定。如果改动产品行为、边界或工作流程，请同步更新这两个文件以及两份 README。
+
 ## 参与贡献
 
 欢迎贡献，尤其是提供"阅读顺序确实错了"的真实 PDF 案例。请先读 [`CONTRIBUTING.md`](CONTRIBUTING.md)，并使用 issue 模板。**不要附加包含个人或机密信息的 PDF**——issue 是公开的；描述清楚问题或提供合成样例更好。
@@ -150,7 +154,7 @@ docs/
 
 ## 当前状态
 
-**v0.1.0**。目前是一个专注、本地优先的浏览器工具，不是通用 PDF 平台。后续方向见 [`ROADMAP.md`](ROADMAP.md)；是否做新功能，将由真实 bug 和真实使用需求决定，而不是为了堆功能。
+**v0.1.1**。目前是一个专注、本地优先的浏览器工具，不是通用 PDF 平台。后续方向见 [`ROADMAP.md`](ROADMAP.md)；是否做新功能，将由真实 bug 和真实使用需求决定，而不是为了堆功能。
 
 ## 许可证
 
