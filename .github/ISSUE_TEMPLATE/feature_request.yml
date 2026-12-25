@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a problem this tool should solve for you.
+title: "[feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project is intentionally small and local-only. Please describe the problem before the solution. Do not attach private documents.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you hitting?
+      description: A real workflow or document type, and what you cannot do today.
+      placeholder: "I copy text from two-column papers every day, and figure captions..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+      description: The smallest thing that would solve it for you.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried instead?
+      description: Other tools, manual steps, or workarounds; and why they are not enough.
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which part of the project would this touch?
+      options:
+        - Reading-order or paragraph logic
+        - New document type (for example forms, tables, three columns)
+        - UI or accessibility
+        - Packaging, deployment, or contribution experience
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This does not require uploading the PDF to a server.
+          required: true
+        - label: I understand this is a feature request, not a promise that it will be built.
+          required: true

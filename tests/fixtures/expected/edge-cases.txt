@@ -1,0 +1,5 @@
+A hyphenated word: international. A code: COVID-19. A compound: non-English.
+
+A paragraph break follows.
+
+Another paragraph.

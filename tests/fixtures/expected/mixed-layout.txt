@@ -1,0 +1,11 @@
+A Mixed Layout with Full-Width Headings and Two Columns
+
+First band left line one. First band left line two.
+
+First band right line one. First band right line two.
+
+Second Band: Another Full-Width Section Heading
+
+Second band left line one. Second band left line two.
+
+Second band right line one. Second band right line two.

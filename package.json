@@ -1,0 +1,49 @@
+{
+  "name": "pdf-clean-copy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Copy clean, correctly ordered text from PDFs. Everything stays in your browser.",
+  "license": "MIT",
+  "author": "T-06-08",
+  "homepage": "https://t-06-08.github.io/pdf-clean-copy/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/T-06-08/pdf-clean-copy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/T-06-08/pdf-clean-copy/issues"
+  },
+  "keywords": [
+    "pdf",
+    "text-extraction",
+    "privacy",
+    "local-first",
+    "browser"
+  ],
+  "scripts": {
+    "prepare:pdfjs": "node scripts/copy-pdfjs-assets.mjs",
+    "predev": "npm run prepare:pdfjs",
+    "dev": "vite",
+    "prebuild": "npm run prepare:pdfjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "node scripts/generate-fixtures.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "pdfkit": "^0.21.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

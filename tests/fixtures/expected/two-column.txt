@@ -1,0 +1,7 @@
+A Full-Width Heading Spanning Both Columns
+
+Left column starts here and continues on a third line.
+
+A second left paragraph.
+
+Right column starts on its own side. It must come after the whole left column.

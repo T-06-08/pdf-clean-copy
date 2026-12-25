@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report (private)
+    url: https://github.com/T-06-08/pdf-clean-copy/security/advisories/new
+    about: Please report vulnerabilities privately. Do not open a public issue with exploit details.
+  - name: Project documentation
+    url: https://t-06-08.github.io/pdf-clean-copy/
+    about: Try the live app or read the README before opening an issue.

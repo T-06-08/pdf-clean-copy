@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Turn text-based PDFs into clean, correctly ordered text. Everything runs in your browser; nothing is uploaded."
+    />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta property="og:title" content="PDF Clean Copy" />
+    <meta
+      property="og:description"
+      content="Clean, correctly ordered text from a PDF — in your browser, with no uploads."
+    />
+    <meta property="og:type" content="website" />
+    <title>PDF Clean Copy — clean text from PDFs, locally</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="PDF Clean Copy home">
+        <span class="brand-mark" aria-hidden="true">PDF</span>
+        <span class="brand-name">Clean Copy</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/T-06-08/pdf-clean-copy" data-repo-link target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Local-only PDF text extraction</p>
+          <h1>PDFs are for reading. <em>Copying should be easier.</em></h1>
+          <p class="lede">
+            Turn a text-based PDF into clean, paragraph-ready text. Columns, line
+            breaks, headers, and footers are handled for you — in your browser.
+          </p>
+          <div class="trust-row" aria-label="Privacy and availability">
+            <span>No uploads</span>
+            <span>No account</span>
+            <span>Works offline after load</span>
+          </div>
+        </div>
+
+        <div class="hero-demo" aria-hidden="true">
+          <div class="demo-paper demo-paper--messy">
+            <span class="demo-label">In the PDF</span>
+            <div class="demo-lines">
+              <i></i><i></i><i class="short"></i>
+              <i></i><i></i>
+              <i class="short"></i>
+            </div>
+          </div>
+          <div class="demo-arrow">→</div>
+          <div class="demo-paper demo-paper--clean">
+            <span class="demo-label">On your clipboard</span>
+            <p>Columns read in the right order.</p>
+            <p>Line breaks gone. Paragraphs kept.</p>
+            <p>Headers and footers cleaned away.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="PDF cleaner">
+        <div class="upload-card panel">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div>
+              <h2>Choose a PDF</h2>
+              <p>Drop one here, or pick a file.</p>
+            </div>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input
+              id="file-input"
+              class="dropzone-input"
+              type="file"
+              accept=".pdf,application/pdf"
+              aria-label="Choose a PDF file"
+            />
+            <span class="dropzone-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M14 3v5h5" />
+                <path d="M6 3h8l5 5v13H6z" />
+                <path d="M12 11v6m0-6-3 3m3-3 3 3" />
+              </svg>
+            </span>
+            <span class="dropzone-title">Drop your PDF here</span>
+            <span class="dropzone-hint">or click to browse · up to 50 MB</span>
+            <span class="dropzone-file" id="selected-file" hidden></span>
+          </label>
+
+          <div class="upload-actions">
+            <button type="button" class="button button--ghost" id="sample-button">
+              Try a sample PDF
+            </button>
+            <span class="microcopy">Text-based PDFs only. Scanned pages need OCR.</span>
+          </div>
+
+          <div class="privacy-callout" id="privacy">
+            <span class="lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="5" y="10" width="14" height="10" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+            <p>
+              <strong>Your file never leaves this tab.</strong> Nothing is uploaded,
+              stored, or sent to a server.
+            </p>
+          </div>
+        </div>
+
+        <div class="result-panel panel" aria-label="Result">
+          <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+
+          <div id="state-idle" class="result-state">
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Paste something clean</h2>
+                <p>Here is what comes out.</p>
+              </div>
+            </div>
+
+            <div class="sample-output">
+              <div class="sample-output-head">
+                <span class="mini-tag">Example output</span>
+                <span class="sample-file">quarterly-report.pdf</span>
+              </div>
+              <p>
+                A report is only useful when its words travel. Copy the text into an
+                email, a notes app, or a grant application without dragging page
+                numbers, broken lines, or two columns mashed together.
+              </p>
+              <p>
+                PDF Clean Copy reads the page the way you would: left column first,
+                then right. It keeps real paragraph breaks and removes repeated
+                running headers.
+              </p>
+            </div>
+
+            <ul class="feature-list">
+              <li><span>01</span> Running headers &amp; footers removed</li>
+              <li><span>02</span> Two-column order preserved</li>
+              <li><span>03</span> Hyphenated line breaks rejoined</li>
+            </ul>
+          </div>
+
+          <div id="state-reading" class="result-state" hidden>
+            <div class="reading-head">
+              <span class="spinner" aria-hidden="true"></span>
+              <div>
+                <h2>Reading your PDF</h2>
+                <p id="reading-file"></p>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-label="Page progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progress-track"
+            >
+              <span id="progress-bar"></span>
+            </div>
+            <p class="progress-label" id="progress-label">Opening the file…</p>
+            <div class="skeleton" aria-hidden="true">
+              <i></i><i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i>
+            </div>
+          </div>
+
+          <div id="state-ready" class="result-state" hidden>
+            <div class="result-head">
+              <div>
+                <span class="mini-tag">Clean text</span>
+                <h2 id="result-file"></h2>
+              </div>
+              <button type="button" class="button button--ghost button--small" id="reset-button">
+                Start over
+              </button>
+            </div>
+
+            <div class="stats" aria-label="Result summary">
+              <div><strong id="stat-pages">0</strong><span>pages</span></div>
+              <div><strong id="stat-paragraphs">0</strong><span>paragraphs</span></div>
+              <div><strong id="stat-words">0</strong><span>words</span></div>
+            </div>
+
+            <p class="layout-warning" id="layout-warning" hidden></p>
+
+            <label class="sr-only" for="result-text">Clean text</label>
+            <textarea id="result-text" spellcheck="false"></textarea>
+
+            <div class="result-actions">
+              <button type="button" class="button button--primary" id="copy-button">
+                Copy text
+              </button>
+              <button type="button" class="button button--ghost" id="download-button">
+                Download .txt
+              </button>
+            </div>
+            <p class="result-note">
+              Nothing was uploaded. You can close this tab when you are done.
+            </p>
+          </div>
+
+          <div id="state-error" class="result-state" hidden>
+            <div class="error-head">
+              <span class="error-icon" aria-hidden="true">!</span>
+              <h2 id="error-title">That file is not a PDF.</h2>
+            </div>
+            <p id="error-message"></p>
+            <details class="error-details">
+              <summary>Technical details</summary>
+              <pre id="error-details"></pre>
+            </details>
+            <div class="result-actions">
+              <button type="button" class="button button--primary" id="error-reset">
+                Choose another PDF
+              </button>
+              <button type="button" class="button button--ghost button--small" id="error-copy-details">
+                Copy details
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="how-it-works">
+        <div class="section-heading">
+          <p class="eyebrow">The whole job</p>
+          <h2>Three steps. No upload button.</h2>
+        </div>
+        <div class="how-grid">
+          <article>
+            <span>01</span>
+            <h3>Drop a text-based PDF</h3>
+            <p>
+              Pick a report, paper, or invoice. The file is read with the browser's
+              File API; it never touches a server.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Let the layout pass read it</h3>
+            <p>
+              PDF Clean Copy groups lines, detects a two-column gutter, removes
+              running headers and footers, and rejoins paragraphs.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Copy or download the text</h3>
+            <p>
+              The result is a plain textarea. Copy it, tweak it, or save it as a
+              .txt file. No account, no queue, no watermark.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="limits" aria-label="Limitations">
+        <div>
+          <p class="eyebrow eyebrow--light">Honest limits</p>
+          <h2>Not magic. Very useful.</h2>
+        </div>
+        <div class="limit-list">
+          <p>
+            <strong>Text-based PDFs only.</strong> A scan is an image without a text
+            layer. OCR is not included in v0.1.
+          </p>
+          <p>
+            <strong>No tables, equations, or charts.</strong> Complex layouts are
+            returned as best-effort text. Check the order before pasting.
+          </p>
+          <p>
+            <strong>Two columns, not five.</strong> The layout pass is deliberately
+            conservative and may fall back to simple top-to-bottom reading.
+          </p>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="noscript">
+          PDF Clean Copy needs JavaScript. The good news: the JavaScript runs in
+          your browser, not on a server.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <p><strong>PDF Clean Copy</strong> · MIT licensed · made for the clipboard</p>
+      <p>
+        <a href="https://github.com/T-06-08/pdf-clean-copy" data-repo-link target="_blank" rel="noreferrer">Source</a>
+        <span aria-hidden="true">·</span>
+        <a href="#privacy">Privacy</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+name: Bug report
+description: Something is broken, or the copied text is wrong.
+title: "[bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please do not attach a PDF that contains personal, medical, legal, or confidential information.** Issues are public. A short description or a synthetic sample is enough. For security issues, use the private link in [SECURITY.md](https://github.com/T-06-08/pdf-clean-copy/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The actual result, including the text you got if the reading order is wrong.
+      placeholder: "Example: the right column appeared before the left column..."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: The order or text you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: 'For example: "Open the sample, switch to the two-column PDF, copy the text."'
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem-area
+    attributes:
+      label: Where does the problem show up?
+      options:
+        - Reading order (columns, headers, footnotes)
+        - Paragraph breaks (merged or split paragraphs)
+        - Missing or extra content (headers, footers, pages)
+        - Hyphenation or spacing
+        - Browser file picker, drag and drop, or UI
+        - Accessibility or keyboard use
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: page-type
+    attributes:
+      label: What kind of page is it?
+      options:
+        - Single-column article or letter
+        - Two-column paper or report
+        - Form or invoice
+        - Mixed (tables, figures, boxes)
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: "Firefox 140 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic example or layout description
+      description: Optional. Do not paste or attach a real confidential document.
+      placeholder: "The page has a full-width title, two columns, and a full-width table caption in the middle."
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find this problem.
+          required: true
+        - label: I have not attached a private or personal PDF.
+          required: true

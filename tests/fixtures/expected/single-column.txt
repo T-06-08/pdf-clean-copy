@@ -1,0 +1,5 @@
+A Single Column Sample
+
+This PDF is intentionally simple. It should be converted into one clean paragraph.
+
+A second paragraph sits below. It stays on one line.
