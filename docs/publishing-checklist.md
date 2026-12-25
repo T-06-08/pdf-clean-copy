@@ -2,10 +2,11 @@
 
 > **v0.1.1 release record (2026-12-25).** Documentation-only patch: adds
 > `llms.txt`, `AGENTS.md`, and links from both READMEs. Application code and the
-> live demo behavior are unchanged. Release-gate checks: CI and Pages workflows
-> must pass on the release commit, the two new files must be present on GitHub,
-> and their relative README links must resolve. The checks are recorded on the
-> verification commit after publishing.
+> live demo behavior are unchanged. Verified: `npm ci`, `npm test` (44 tests),
+> `npm run typecheck`, and `npm run build`; CI and Pages passed on docs commit
+> `849bacb`; both new files are present on GitHub; their relative README links
+> resolve; and the live Pages URL returns HTTP 200. The release is tagged from
+> this verification commit after its own CI and Pages runs pass.
 >
 > **v0.1.0 release record (2026-12-25).** The public release is at
 > <https://github.com/T-06-08/pdf-clean-copy/releases/tag/v0.1.0>, with the live
